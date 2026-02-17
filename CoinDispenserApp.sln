@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinDispenser_BusinessLayer", "CoinDispenser_BusinessLayer\CoinDispenser_BusinessLayer.csproj", "{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinDispenser_InfrastructureLayer", "CoinDispenser_InfrastructureLayer\CoinDispenser_InfrastructureLayer.csproj", "{6C68BCEC-158E-4BF8-9245-C9345E3E4C61}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinDispenser_PresentationLayer", "CoinDispenser_PresentationLayer\CoinDispenser_PresentationLayer.csproj", "{6BFBBD29-664D-4BFD-B892-02D2A07B21F8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinDispenser_ApiLayer", "CoinDispenser_ApiLayer\CoinDispenser_ApiLayer.csproj", "{55A85DA9-CEBA-4DDD-B2ED-808596861BE2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{24C41B56-1B2C-48BF-976A-CDD7E19B39E5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoinDispenser_Test", "CoinDispenser_Test\CoinDispenser_Test.csproj", "{5E7595C4-F266-47D6-BB37-563BE74B5B01}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C68BCEC-158E-4BF8-9245-C9345E3E4C61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C68BCEC-158E-4BF8-9245-C9345E3E4C61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C68BCEC-158E-4BF8-9245-C9345E3E4C61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C68BCEC-158E-4BF8-9245-C9345E3E4C61}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BFBBD29-664D-4BFD-B892-02D2A07B21F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BFBBD29-664D-4BFD-B892-02D2A07B21F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BFBBD29-664D-4BFD-B892-02D2A07B21F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BFBBD29-664D-4BFD-B892-02D2A07B21F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55A85DA9-CEBA-4DDD-B2ED-808596861BE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55A85DA9-CEBA-4DDD-B2ED-808596861BE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55A85DA9-CEBA-4DDD-B2ED-808596861BE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55A85DA9-CEBA-4DDD-B2ED-808596861BE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E7595C4-F266-47D6-BB37-563BE74B5B01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E7595C4-F266-47D6-BB37-563BE74B5B01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E7595C4-F266-47D6-BB37-563BE74B5B01}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E7595C4-F266-47D6-BB37-563BE74B5B01}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5DEFA61D-2D43-4AFF-9639-E9E69E8D2EEC} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{6C68BCEC-158E-4BF8-9245-C9345E3E4C61} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{6BFBBD29-664D-4BFD-B892-02D2A07B21F8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{55A85DA9-CEBA-4DDD-B2ED-808596861BE2} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{5E7595C4-F266-47D6-BB37-563BE74B5B01} = {24C41B56-1B2C-48BF-976A-CDD7E19B39E5}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D1579795-8D1E-46C0-AB0B-65D3FD0BCBBB}
+	EndGlobalSection
+EndGlobal

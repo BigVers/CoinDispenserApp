@@ -1,0 +1,237 @@
+﻿@model Dictionary<int, int>
+
+
+<!-- Styling for horizontal alignment -->
+<style>
+    /* Clean, professional styling */
+    .coin-dispenser-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2em;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #4CAF50;
+            }
+
+        .form-group small {
+            display: block;
+            color: #666;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .btn-submit:hover {
+            background: #45a049;
+        }
+
+    /* Results styling */
+    .results-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+    }
+
+    .results-header {
+        background: #4CAF50;
+        color: white;
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .results-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .results-table th {
+            background: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .results-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .results-table tr:hover {
+            background: #f9f9f9;
+        }
+
+    .coin-count {
+        font-weight: 700;
+        color: #4CAF50;
+        font-size: 1.2em;
+    }
+
+    /* Error message */
+    .error-message {
+        background: #ffebee;
+        border-left: 4px solid #f44336;
+        color: #c62828;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    /* Examples box */
+    .examples {
+        background: #f0f9ff;
+        padding: 15px;
+        border-radius: 4px;
+        margin-top: 20px;
+        font-size: 0.9em;
+    }
+
+        .examples strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+</style>
+
+<div class="coin-dispenser-container">
+    <h1> Coin Dispenser Calculator</h1>
+
+    <!-- Error Message -->
+    @if (ViewBag.Error != null)
+    {
+        <div class="error-message">
+            <strong>Error:</strong> @ViewBag.Error
+        </div>
+    }
+
+    <!-- Form -->
+    <form method="post" action="/Home/Calculate">
+        <div class="form-group">
+            <label for="denominations">Coin Denominations</label>
+            <input type="text"
+                   id="denominations"
+                   name="denominations"
+                   placeholder="e.g., 1,5,10,25"
+                   value="@ViewBag.Denominations"
+                   required />
+            <small>Enter coin values separated by commas (must include 1)</small>
+        </div>
+
+        <div class="form-group">
+            <label for="amount">Enter Amount</label>
+            <input type="number"
+                   id="amount"
+                   name="amount"
+                   placeholder="e.g., 63"
+                   value="@ViewBag.Amount"
+                   min="1"
+                   required />
+            <small>Enter the amount you need change for</small>
+        </div>
+
+        <button type="submit" class="btn-submit">Calculate Minimum Coins</button>
+    </form>
+
+    <!-- Results -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="results-section">
+            <div class="results-header">
+                <span><strong>Change for: @ViewBag.Amount</strong></span>
+                <span>Total: @ViewBag.TotalCoins coins</span>
+            </div>
+
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Denomination</th>
+                        <th style="text-align: center;">×</th>
+                        <th style="text-align: right;">Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var kvp in Model.OrderByDescending(x => x.Key))
+                    {
+                        <tr>
+                            <td><strong>@kvp.Key</strong></td>
+                            <td style="text-align: center;">×</td>
+                            <td style="text-align: right;">
+                                <span class="coin-count">@kvp.Value</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Examples -->
+    <div class="examples">
+        <strong>Example Inputs:</strong>
+        <ul style="margin: 5px 0; padding-left: 20px;">
+            <li>SA Coins in Rands: 1,2,5 with amount 27</li>    
+        </ul>
+    </div>
+</div>
+
+<script>
+    // Client-side validation for denomination 1
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const denominations = document.getElementById('denominations').value;
+        const denominationsArray = denominations.split(',').map(x => parseInt(x.trim()));
+
+        if (!denominationsArray.includes(1)) {
+            e.preventDefault();
+            alert('Denominations must include value 1 to ensure all amounts can be dispensed.');
+            return false;
+        }
+    });
+</script>

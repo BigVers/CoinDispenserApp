@@ -1,0 +1,24 @@
+﻿<Project Sdk="MSTest.Sdk/3.6.4">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseVSTest>true</UseVSTest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FakeItEasy" Version="9.0.1" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+	<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CoinDispenser_ApiLayer\CoinDispenser_ApiLayer.csproj" />
+    <ProjectReference Include="..\CoinDispenser_BusinessLayer\CoinDispenser_BusinessLayer.csproj" />
+    <ProjectReference Include="..\CoinDispenser_InfrastructureLayer\CoinDispenser_InfrastructureLayer.csproj" />
+    <ProjectReference Include="..\CoinDispenser_PresentationLayer\CoinDispenser_PresentationLayer.csproj" />
+  </ItemGroup>
+
+</Project>
